@@ -39,6 +39,9 @@ namespace AssGen
 				if (assetRoot is null)
 					throw new Exception("No asset root provided! Please add the asset root to AssGenConfig.txt, in the form: AssetRoot:YourModName/YourAssetFolder");
 
+				// Platform agnostic read of the asset root
+				assetRoot = assetRoot.Replace('\\', Path.DirectorySeparatorChar).Replace('/', Path.DirectorySeparatorChar);
+
 				// We get the first path in the provider, and split it along the asset root to get the base path on the file system.
 				basePath = path.First(n => n.Path.EndsWith(".png") && n.Path.Contains(assetRoot))?.Path.ToString().Split(new string[] { assetRoot }, StringSplitOptions.None)[0] ?? null;
 
